@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Redirecting...</title>
+
+    <!-- Preconnect for faster API connection -->
+    <link rel="preconnect" href="https://script.google.com">
+    <link rel="preconnect" href="https://script.googleusercontent.com">
+
+    <!-- Load config immediately -->
+    <script src="/linkshortner/config.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            background: #fff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        #status {
+            color: #2563eb;
+            font-size: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<p id="status">Redirecting...</p>
+
+<script>
+(function () {
+
+    "use strict";
+
+    const status = document.getElementById("status");
+
+    const BASE_PATH = "/linkshortner/";
+
+    // Get short code
+    const path = location.pathname;
+
+    let code = path.startsWith(BASE_PATH)
+        ? path.substring(BASE_PATH.length)
+        : "";
+
+    code = decodeURIComponent(code)
+        .replace(/^\/+|\/+$/g, "");
+
+    // Validate short code
+    if (!code || code.includes("/")) {
+        status.textContent = "Invalid short link.";
+        return;
+    }
+
+    // Get API URL
+    const config = window.LL_CONFIG;
+
+    if (!config || !config.API_URL) {
+        status.textContent = "Configuration error.";
+        return;
+    }
+
+    const API = config.API_URL;
+
+    if (
+        !API.startsWith("https://script.google.com/") ||
+        !API.endsWith("/exec")
+    ) {
+        status.textContent = "Invalid API URL.";
+        return;
+    }
+
+    // Generate callback
+    const callback = "ll_" +
+        Math.random().toString(36).substring(2);
+
+    const script = document.createElement("script");
+
+    let completed = false;
+
+    function cleanup() {
+        completed = true;
+        clearTimeout(timer);
+        delete window[callback];
+        script.remove();
+    }
+
+    // No intentional redirect delay
+    const timer = setTimeout(function () {
+
+        if (completed) return;
+
+        cleanup();
+
+        status.textContent = "Server is taking too long. Try again.";
+
+    }, 15000);
+
+    // Receive response
+    window[callback] = function (data) {
+
+        if (completed) return;
+
+        cleanup();
+
+        if (
+            data &&
+            data.ok === true &&
+            typeof data.url === "string"
+        ) {
+
+            try {
+                const destination = new URL(data.url);
+
+                if (
+                    destination.protocol !== "https:" &&
+                    destination.protocol !== "http:"
+                ) {
+                    status.textContent = "Invalid destination URL.";
+                    return;
+                }
+
+                // INSTANT REDIRECT AFTER RESPONSE
+                location.replace(destination.href);
+
+            } catch (e) {
+
+                status.textContent = "Invalid destination URL.";
+
+            }
+
+        } else {
+
+            status.textContent =
+                data && data.error
+                    ? data.error
+                    : "Short link not found.";
+
+        }
+    };
+
+    script.onerror = function () {
+
+        if (completed) return;
+
+        cleanup();
+
+        status.textContent = "Connection failed.";
+
+    };
+
+    // Send request immediately
+    script.async = true;
+
+    script.src = API +
+        "?action=resolve" +
+        "&code=" + encodeURIComponent(code) +
+        "&callback=" + encodeURIComponent(callback);
+
+    document.head.appendChild(script);
+
+})();
+</script>
+
+</body>
+</html>

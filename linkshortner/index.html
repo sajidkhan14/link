@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>LinkLite — URL Shortener</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark">↗</span> LinkLite</a>
+    <nav><a href="#shorten">Shorten</a><a href="#features">Features</a><a class="nav-admin" href="admin.html">Admin</a></nav>
+  </header>
+  <main>
+    <section class="hero" id="shorten">
+      <div class="eyebrow">SIMPLE · FAST · FREE</div>
+      <h1>Short links.<br><span>Big possibilities.</span></h1>
+      <p class="lead">Turn long URLs into clean, shareable links in seconds.</p>
+      <form id="shorten-form" class="shorten-form">
+        <label class="sr-only" for="long-url">Paste your long URL</label>
+        <input id="long-url" type="url" placeholder="https://example.com/your/very/long/link" required>
+        <button type="submit" id="shorten-btn">Shorten URL <span>→</span></button>
+      </form>
+      <div id="shorten-message" class="message" aria-live="polite"></div>
+      <div id="result-card" class="result-card hidden">
+        <div><small>Your short link</small><a id="short-result" href="#" target="_blank" rel="noopener"></a></div>
+        <button id="copy-result" class="button-secondary" type="button">Copy link</button>
+      </div>
+    </section>
+    <section class="features" id="features">
+      <article><div class="feature-icon">↗</div><h3>Clean links</h3><p>Share memorable short URLs instead of long addresses.</p></article>
+      <article><div class="feature-icon">⌁</div><h3>Quick creation</h3><p>Create short links in a few clicks.</p></article>
+      <article><div class="feature-icon">▥</div><h3>Click insights</h3><p>See link activity in the private admin dashboard.</p></article>
+    </section>
+  </main>
+  <footer>Powered by GitHub Pages + Google Sheets</footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

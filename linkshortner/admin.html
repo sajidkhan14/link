@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Admin — LinkLite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="./"><span class="brand-mark">↗</span> LinkLite</a><nav><a href="./">Back to site</a></nav></header>
+  <main class="admin-main">
+    <section id="login-panel" class="panel login-panel">
+      <div class="eyebrow">PRIVATE AREA</div><h1>Admin login</h1>
+      <p class="muted">Sign in to manage your short links.</p>
+      <form id="login-form" class="stack-form">
+        <label>Username<input id="admin-username" autocomplete="username" required></label>
+        <label>Password<input id="admin-password" type="password" autocomplete="current-password" required></label>
+        <button type="submit" id="login-btn">Sign in</button>
+      </form>
+      <div id="login-message" class="message" aria-live="polite"></div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="dashboard-heading"><div><div class="eyebrow">OVERVIEW</div><h1>Dashboard</h1></div><button id="logout-btn" class="button-secondary">Log out</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><small>Total links</small><strong id="stat-links">0</strong></article>
+        <article class="stat-card"><small>Total clicks</small><strong id="stat-clicks">0</strong></article>
+        <article class="stat-card"><small>Active links</small><strong id="stat-active">0</strong></article>
+      </div>
+      <section class="panel">
+        <h2 id="form-heading">Create a short link</h2>
+        <form id="link-form" class="link-form">
+          <input type="hidden" id="edit-code">
+          <label>Destination URL<input id="destination-url" type="url" placeholder="https://example.com/page" required></label>
+          <label>Custom alias <span class="muted">(optional)</span><input id="custom-alias" placeholder="my-link" maxlength="40" pattern="[A-Za-z0-9_-]+"></label>
+          <div class="form-actions"><button type="submit" id="save-link-btn">Create link</button><button type="button" id="cancel-edit" class="button-secondary hidden">Cancel edit</button></div>
+        </form>
+        <div id="admin-message" class="message" aria-live="polite"></div>
+      </section>
+      <section class="panel">
+        <div class="table-heading"><h2>Manage links</h2><input id="search-links" class="search-input" placeholder="Search links…"></div>
+        <div class="table-wrap"><table><thead><tr><th>Short code</th><th>Destination</th><th>Clicks</th><th>Status</th><th>Actions</th></tr></thead><tbody id="links-table"><tr><td colspan="5">Loading…</td></tr></tbody></table></div>
+      </section>
+    </section>
+  </main>
+  <footer>LinkLite Admin · Keep your spreadsheet private</footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
